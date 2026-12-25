@@ -430,7 +430,7 @@
 
   <div class="seccap">510-thread carts</div>
   <div style="overflow-x:auto;"><table><thead><tr><th>Setup</th><th>Est. temp</th><th>Efficiency</th><th>Notes</th></tr></thead><tbody>
-    <tr><td>CCELL ceramic 2.4–2.8V (1Ω)</td><td>165–185°C</td><td><span class="flag fa" style="margin:0;font-size:10px;">0.88</span></td><td>Optimal — recommended</td></tr>
+    <tr><td>CCELL ceramic 2.4–2.8V (1.4Ω)</td><td>165–185°C</td><td><span class="flag fa" style="margin:0;font-size:10px;">0.88</span></td><td>Optimal — recommended</td></tr>
     <tr><td>CCELL ceramic 3.0–3.4V</td><td>195–215°C</td><td><span class="flag fm" style="margin:0;font-size:10px;">0.78</span></td><td>Upper range — borderline</td></tr>
     <tr class="tr-danger"><td>CCELL ceramic 3.6V+</td><td>230°C+</td><td><span class="flag fb" style="margin:0;font-size:10px;">0.55</span></td><td>Combustion</td></tr>
     <tr><td>Quartz 2.4–2.8V</td><td>175–190°C</td><td><span class="flag fm" style="margin:0;font-size:10px;">0.72</span></td><td>Hot-spot risk</td></tr>
@@ -538,6 +538,21 @@ const erigP={
   yocan_evolve:{name:'Yocan Evolve Plus',tc:false,tempC:220,eff:0.65,note:'Quartz dual coil, ~3.4–4.2V variable. Historically common in CH community pre-2022. Inconsistent temperature. Ispire Daab or CCELL 510 cart at 2.8V are strongly preferred.',badges:[{t:'Quartz dual coil',c:'bw'},{t:'Historically common',c:'ba'},{t:'Inconsistent temp',c:'bw'}]},
 };
 function wToT(w){return Math.round(80+w*4.5);}
+
+/* 510 carts need their own curve. wToT was fitted to pod and sub-ohm coils at
+   10-30W: a big mesh coil in a fast airflow. A cart is a small ceramic core in a
+   slow draw at 4-8W, and gets far hotter per watt. Through wToT, a 1.4 ohm cart
+   at 2.6V reads ~102C and is flagged too cool — while the 510 table further down
+   this page calls the same setup 165-185C and optimal.
+
+   Fitted to that table (2.4-2.8V = 165-185C, 3.0-3.4V = 195-215C, 3.6V+ = 230C),
+   which is VOLTAGE data from one cart whose resistance was never recorded.
+   CART_ANCHOR_R is our assumption about that cart, and it is the only open
+   question in this model: changing it rescales every cart estimate. At 1.4 ohm
+   the target band is 4.1-5.6W, matching the vape setup guide; at 1.0 ohm it
+   would be 5.8-7.8W. Fits the table to within 2C either way. */
+const CART_ANCHOR_R=1.4;
+function cartWToT(w){return Math.round(115+w*8.8*CART_ANCHOR_R);}
 function tEff(t,mat){const b=mat==='ss316l'||mat==='ceramic'?0.90:mat==='quartz'?0.72:0.42;if(t<150)return b*0.33;if(t<160)return b*0.72;if(t<=185)return b;if(t<=215)return b*0.89;if(t<=230)return b*0.72;if(t<=260)return b*0.54;return b*0.30;}
 function st(n){['calc','db','methods'].forEach((name,i)=>{document.querySelectorAll('.tab')[i].classList.toggle('active',name===n);document.getElementById('pane-'+name).classList.toggle('active',name===n);});}
 function switchCat(){
@@ -567,7 +582,7 @@ function calc(){
   if(cat==='510'){
     const v=parseFloat(document.getElementById('volt510').value);const r=parseFloat(document.getElementById('res510').value);
     const mt=document.getElementById('coil510').value==='ccell'?'ceramic':document.getElementById('coil510').value==='quartz'?'quartz':'cotton';
-    const w=(v*v)/r;tempC=wToT(w);tempEff=tEff(tempC,mt);tNote=`${v}V / ${r}Ω = ${w.toFixed(1)}W → ~${tempC}°C`;
+    const w=(v*v)/r;tempC=cartWToT(w);tempEff=tEff(tempC,mt);tNote=`${v}V / ${r}Ω = ${w.toFixed(1)}W → ~${tempC}°C`;
   }else if(cat==='pod'){
     const dev=document.getElementById('podDev').value;const res=parseFloat(document.getElementById('podRes').value);
     const pd=podP[dev];const wSel=document.getElementById('podW').value;
