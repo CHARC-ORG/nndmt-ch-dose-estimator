@@ -134,6 +134,12 @@
   <p>Estimates bioavailable N,N-DMT (mg) from device, mixture, and technique parameters for cluster headache abortive use. Harm reduction and survey modeling tool — not a clinical dosing guide.</p>
 </header>
 
+<div class="disclaimer" style="background:var(--blue-bg);border-color:var(--blue-text);color:var(--text)">
+  <strong>Setting a device up?</strong> The <a href="https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/">DMT vape setup guide</a> covers which
+  device to choose, what to set it to, how to fill it and how to take the puff. Afterwards, log what
+  happened in the <a href="https://charc-org.github.io/ch-dmt-abort-outcome-tracker/">outcome tracker</a>.
+</div>
+
 <div class="disclaimer">
   <strong>Research instrument only.</strong> Individual uncertainty ±18–40% depending on method. DMT is a Schedule I substance in the US and regulated in most jurisdictions. This tool supports harm reduction education and survey design for the cluster headache community. It does not constitute medical advice.
 </div>
@@ -172,31 +178,46 @@
      </select>
      <label>Coil resistance (Ω)</label>
      <select id="res510" onchange="calc()">
-       <option value="0.5">0.5Ω sub-ohm</option>
-       <option value="1.0" selected>1.0Ω standard</option>
-       <option value="1.5">1.5Ω</option>
-       <option value="2.0">2.0Ω</option>
+       <option value="1.0">1.0Ω</option>
+       <option value="1.2">1.2Ω</option>
+       <option value="1.4" selected>1.4Ω — CCELL SE / EVO / Kera, TH2 / M6T</option>
+       <option value="1.7">1.7Ω — CCELL EVO MAX (current standard)</option>
+       <option value="1.9">1.9Ω</option>
+       <option value="2.1">2.1Ω</option>
+       <option value="2.8">2.8Ω — iKrusher Avaz Pro</option>
      </select>
+     <p class="note" style="margin-top:4px">Most retailers don't print the resistance. If yours isn't on the box, read it
+     off a battery with an ohm display before setting a voltage — guessing moves the estimate more
+     than any other field.</p>
      <label>Battery voltage</label>
      <select id="volt510" onchange="calc()">
-       <option value="2.4">2.4V — cool</option>
-       <option value="2.8" selected>2.8V — optimal low</option>
-       <option value="3.2">3.2V — mid</option>
-       <option value="3.4">3.4V — upper optimal</option>
-       <option value="3.6">3.6V — combustion begins</option>
-       <option value="4.0">4.0V — significant combustion</option>
-       <option value="4.5">4.5V+ — heavy combustion</option>
+       <option value="2.0">2.0V</option>
+       <option value="2.2">2.2V</option>
+       <option value="2.4">2.4V</option>
+       <option value="2.6" selected>2.6V</option>
+       <option value="2.8">2.8V</option>
+       <option value="3.0">3.0V</option>
+       <option value="3.2">3.2V</option>
+       <option value="3.4">3.4V</option>
+       <option value="3.6">3.6V</option>
+       <option value="3.8">3.8V</option>
+       <option value="4.0">4.0V</option>
+       <option value="4.5">4.5V</option>
      </select>
+     <p class="note" style="margin-top:4px">Whether a voltage runs cool, right or burning depends on the cart's resistance,
+     so read the estimated temperature below rather than the voltage itself.</p>
    </div>
 
    <div id="secPod" style="display:none;">
      <label>Pod device</label>
      <select id="podDev" onchange="calc()">
        <optgroup label="Vaporesso XROS">
+         <option value="xros6">XROS 6 (adjustable)</option>
+         <option value="xros5">XROS 5 (adjustable)</option>
          <option value="xros_pro">XROS Pro (5–28W adj.)</option>
          <option value="xros4">XROS 4 (5–20W adj.)</option>
-         <option value="xros3">XROS 3 (11W fixed)</option>
-         <option value="xros2">XROS 2 (11W fixed)</option>
+         <option value="xros3">XROS 3 — 11W fixed, usually too cool</option>
+         <option value="xros2">XROS 2 — 11W fixed, usually too cool</option>
        </optgroup>
        <optgroup label="OXVA Xlim">
          <option value="xlim_sq2">Xlim SQ2 (5–30W adj.)</option>
@@ -494,14 +515,16 @@ DTL: 0.88   (puff volume ~500ml, Prasad et al. 2022)</div>
 <footer>
   <strong>nnDMT CH Abort Dose Estimator v1.0</strong> · Harm reduction modeling tool for cluster headache patient community research ·
   Built for PS27 (Psychedelic Science 2027) · ClusterInfo.org / ClusterBuds ·
-  <a href="https://github.com/USERNAME/nndmt-ch-dose-estimator">GitHub</a> ·
+  <a href="https://charc-org.github.io/CH-Aborting-Vape-Device-Guide/">Vape setup guide</a> ·
+  <a href="https://charc-org.github.io/ch-dmt-abort-outcome-tracker/">Outcome tracker</a> ·
+  <a href="https://github.com/CHARC-ORG/nndmt-ch-dose-estimator">Source</a> ·
   MIT License · Not medical advice
 </footer>
 
 </div>
 
 <script>
-const podP={xros_pro:{dW:{0.4:22,0.6:18,0.8:16,1.0:12,1.2:10}},xros4:{dW:{0.4:18,0.6:16,0.8:14,1.0:11,1.2:9}},xros3:{dW:{0.4:11,0.6:11,0.8:11,1.0:11,1.2:11}},xros2:{dW:{0.4:11,0.6:11,0.8:11,1.0:11,1.2:11}},xlim_sq2:{dW:{0.4:25,0.6:20,0.8:16,1.0:12,1.2:10}},xlim_pro:{dW:{0.4:25,0.6:20,0.8:16,1.0:12,1.2:10}},calib_g3:{dW:{0.4:14,0.6:13,0.8:12,1.0:10,1.2:8}},vinci3:{dW:{0.4:30,0.6:25,0.8:20,1.0:15,1.2:12}},nord5:{dW:{0.4:35,0.6:28,0.8:22,1.0:16,1.2:12}}};
+const podP={xros6:{dW:{0.4:18,0.6:18,0.8:12,1.0:12,1.2:10}},xros5:{dW:{0.4:18,0.6:18,0.8:12,1.0:12,1.2:10}},xros_pro:{dW:{0.4:22,0.6:18,0.8:16,1.0:12,1.2:10}},xros4:{dW:{0.4:18,0.6:16,0.8:14,1.0:11,1.2:9}},xros3:{dW:{0.4:11,0.6:11,0.8:11,1.0:11,1.2:11}},xros2:{dW:{0.4:11,0.6:11,0.8:11,1.0:11,1.2:11}},xlim_sq2:{dW:{0.4:25,0.6:20,0.8:16,1.0:12,1.2:10}},xlim_pro:{dW:{0.4:25,0.6:20,0.8:16,1.0:12,1.2:10}},calib_g3:{dW:{0.4:14,0.6:13,0.8:12,1.0:10,1.2:8}},vinci3:{dW:{0.4:30,0.6:25,0.8:20,1.0:15,1.2:12}},nord5:{dW:{0.4:35,0.6:28,0.8:22,1.0:16,1.2:12}}};
 const sohmP={rda_ss_tc:{coil:'ss316l',eff:0.92},rda_ceramic:{coil:'ceramic',eff:0.87},rda_cotton:{coil:'cotton',eff:0.58},hellvape:{coil:'ss316l',eff:0.85},gk_z2:{coil:'ss316l',eff:0.86},gk_zeus:{coil:'ss316l',eff:0.85},vs_nrg:{coil:'ss316l',eff:0.80},freemax:{coil:'ss316l',eff:0.80}};
 const erigP={
   ispire_daab:{name:'Ispire Daab',tc:true,eff:0.94,note:'Induction heating — heat transfers only to borosilicate glass cup via electromagnetic field. All-glass vapor path. Zero coil contamination. Set 170–180°C for optimal DMT window.',badges:[{t:'Induction TC',c:'bp'},{t:'All-glass path',c:'bs'},{t:'Best precision',c:'bs'}]},
